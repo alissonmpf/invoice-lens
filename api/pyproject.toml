@@ -1,0 +1,30 @@
+[project]
+name = "invoice-lens"
+version = "0.1.0"
+description = "Reads NF-e XML files, checks them and classifies what was bought."
+requires-python = ">=3.14"
+dependencies = [
+  "anthropic",
+  "fastapi",
+  "openpyxl",
+  "psycopg[binary,pool]",
+  "python-multipart",
+  "uvicorn",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+# Skip versions published less than 10 days ago: time for a bad release to be pulled.
+exclude-newer = "10 days"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
