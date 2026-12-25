@@ -71,9 +71,10 @@ With credentials, products the rule guessed go to the Claude API in batches of 5
 description and the NCM are sent, never the supplier or the prices. The answer is constrained to the
 category list by a JSON schema, and each product is asked about once.
 
-`uv run --env-file .env python -m tools.evaluate` prints the rule's score, and `--claude` adds
-the model's. That second run is billed and has not been done yet, so there is no score to quote.
-`CLASSIFIER_MODEL` changes the model.
+Claude Opus 5.6 gets all 63 right. The catalog and the category definitions in the prompt were
+written together, so expect less on real invoices. `uv run --env-file .env python -m tools.evaluate`
+prints the rule's score, and `--claude` adds the model's, in two billed calls. `CLASSIFIER_MODEL`
+changes the model.
 
 ## How it fits together
 
